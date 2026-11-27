@@ -2,4 +2,3 @@ google-chrome
 jetbrains-toolbox
 visual-studio-code-bin
 yay-bin
-yay-bin-debug

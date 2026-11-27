@@ -395,7 +395,7 @@ hl.on("hyprland.start", function()
  hl.exec_cmd("fcitx5 -d")
 end)
 -- 스크린샷 (클립보드 복사 + 파일 저장)
-hl.bind("Print", hl.dsp.exec_cmd([[sh -c 'mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date + %Y%m%d_%H%M%S).png | wl-copy']]))
+hl.bind("Print", hl.dsp.exec_cmd([[sh -c 'mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png | wl-copy']]))
 hl.bind("SHIFT + Print", hl.dsp.exec_cmd([[sh -c 'mkdir -p ~/Pictures/Screenshots && grim - | tee ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png | wl-copy']]))
 -- 잠금화면 
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
