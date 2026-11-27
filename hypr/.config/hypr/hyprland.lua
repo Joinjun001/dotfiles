@@ -404,3 +404,21 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 hl.on("hyprland.start", function ()
     hl.exec_cmd("nwg-dock-hyprland -i 48 -mb 10 -nolauncher")
 end)
+
+-- 파일 매니저: 떠 있는 창, 가운데
+hl.window_rule({
+    name   = "float-thunar",
+    match  = { class = "^([Tt]hunar)$" },
+    float  = true,
+    size   = "1100 700",
+    center = true,
+})
+
+-- 볼륨 조절: 떠 있는 창, 가운데
+hl.window_rule({
+    name   = "float-pavucontrol",
+    match  = { class = "^(org.pulseaudio.pavucontrol)$" },
+    float  = true,
+    size   = "800 550",
+    center = true,
+})
