@@ -153,6 +153,23 @@ Electron/Chromium 계열 앱을 Wayland로 실행하고 fcitx5 한글 입력을 
 실행 옵션은 `hyprland.lua`의 자동 실행에 있다: `-d`(자동 숨김: 화면 맨 아래에 마우스를 대면 나타남) `-i 48`(아이콘 크기) `-mb 10`(아래 여백) `-nolauncher`(앱 목록 버튼 숨김).
 고정한 앱 목록은 `~/.cache/nwg-dock-pinned`에 저장되며 이 저장소에는 포함하지 않았다.
 
+### 새 설정 시험하기 (`test.lua`)
+
+`hyprland.lua`는 중간에 한 줄만 틀려도 그 아래 설정(모니터 배치 등)이 전부 적용되지 않는다. 그래서 새 설정은 `hypr/.config/hypr/test.lua`에서 먼저 시험한다. `hyprland.lua` 맨 끝에서 `pcall(require, "test")`로 불러오기 때문에 여기서 에러가 나도 메인 설정은 유지되고, 에러는 화면 위 빨간 창으로 뜬다.
+
+1. `test.lua`에 새 설정을 적고 저장
+2. `hyprctl reload` — `test.lua`는 저장해도 자동으로 다시 읽지 않는다
+3. 동작 확인 + `hyprctl configerrors` (아무것도 안 나오면 정상)
+4. 잘 되면 `hyprland.lua`로 옮기고 `test.lua`는 다시 비워 둔다
+
+문제가 생기면 커밋 전 상태로 되돌린다.
+
+```bash
+cd ~/dotfiles
+git diff                                         # 바뀐 내용 확인
+git checkout -- hypr/.config/hypr/hyprland.lua   # 마지막 커밋 상태로 되돌리기
+```
+
 ## 단축키
 
 `Super` = 윈도우 키

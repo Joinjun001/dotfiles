@@ -422,3 +422,9 @@ hl.window_rule({
     size   = "800 550",
     center = true,
 })
+
+-- 실험용 설정 (~/.config/hypr/test.lua)
+-- 새 설정은 test.lua에서 먼저 시험한다. pcall로 감싸서 test.lua에 에러가 나도
+-- 위의 설정(모니터, 단축키 등)은 그대로 유지된다. 에러는 Hyprland가 화면 위에 표시한다.
+-- 이 줄은 반드시 파일 맨 끝에 둔다.
+pcall(require, "test")
