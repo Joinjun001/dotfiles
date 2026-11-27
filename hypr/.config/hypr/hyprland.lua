@@ -298,7 +298,16 @@ end
 
 -- Example special workspace (scratchpad)
 hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic", follow = false }))  -- 최소화: 창만 조용히 숨기기
+-- 최소화 대용: 언제 눌러도 "숨기기"
+--   숨김 공간이 닫혀 있으면 → 지금 창을 숨김 공간으로 조용히 보내기
+--   숨김 공간이 열려 있으면(독에서 꺼낸 상태) → 숨김 공간을 닫아 다시 숨기기
+hl.bind(mainMod .. " + SHIFT + S", function ()
+    if hl.get_active_special_workspace() then
+        hl.dispatch(hl.dsp.workspace.toggle_special("magic"))
+    else
+        hl.dispatch(hl.dsp.window.move({ workspace = "special:magic", follow = false }))
+    end
+end)
 
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
