@@ -1,0 +1,35 @@
+/* 독 바깥 창은 투명하게 */
+window {
+    background: transparent;
+}
+
+/* 아이콘을 감싸는 판: 반투명 + 둥근 모서리 + 얇은 테두리 */
+#box {
+    background-color: rgba(40, 40, 40, 0.55);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 6px 10px;
+}
+
+/* 아이콘 버튼 기본 모양 */
+button, image {
+    background: none;
+    border-style: none;
+    box-shadow: none;
+    color: #ffffff;
+}
+
+button {
+    padding: 4px;
+    margin: 0 3px;
+    border-radius: 12px;
+}
+
+/* 마우스를 올리면 살짝 밝게 */
+button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+button:focus {
+    box-shadow: none;
+}

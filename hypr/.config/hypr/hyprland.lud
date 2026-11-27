@@ -1,0 +1,2 @@
+-- 창 분할 비율 반반으로 되돌리기
+hl.bind(mainMod .. " + B", hl.dsp.layout("splitratio exact 1"))
