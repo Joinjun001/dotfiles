@@ -402,7 +402,7 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
 -- 화면 아래 독
 hl.on("hyprland.start", function ()
-    hl.exec_cmd("nwg-dock-hyprland -i 48 -mb 10 -nolauncher")
+    hl.exec_cmd("nwg-dock-hyprland -d -i 48 -mb 10 -nolauncher")
 end)
 
 -- 파일 매니저: 떠 있는 창, 가운데

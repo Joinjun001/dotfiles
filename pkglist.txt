@@ -13,6 +13,7 @@ fuzzel
 git
 gnome-keyring
 grim
+gvfs
 hypridle
 hyprland
 hyprlock
