@@ -124,7 +124,7 @@ local menu        = "fuzzel"
 | 항목 | 설정 |
 | --- | --- |
 | 자동 실행 | `waybar`, `mako`, `awww-daemon`, `mpvpaper`, `fcitx5 -d`, `nwg-dock-hyprland` |
-| 배경화면 | 정지 이미지는 `awww`(matugen이 설정), 그 위에 `mpvpaper`로 반복 영상(`~/Pictures/Wallpapers/rdr2_sunset_loop.mp4`). `pkill mpvpaper`하면 정지 이미지로 돌아감 |
+| 배경화면 | 정지 이미지는 `awww`(matugen이 설정), 그 위에 `mpvpaper`로 반복 영상(`~/Pictures/Wallpapers/rdr2_sunset_loop_hq.mp4`). `pkill mpvpaper`하면 정지 이미지로 돌아감 |
 | 블러 | `hl.layer_rule`로 waybar 뒤 배경 흐리게 (`ignore_alpha`로 투명한 부분은 제외) |
 | 모니터 | `hl.monitor`로 좌우 배치 + 한성 모니터 144Hz 지정 |
 | 키보드 | `kb_options = "korean:ralt_hangul"` — 오른쪽 Alt를 XKB 단계에서 Hangul 키로 바꿈 |

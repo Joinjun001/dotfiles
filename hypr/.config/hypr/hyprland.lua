@@ -378,7 +378,7 @@ hl.on("hyprland.start", function ()
  hl.exec_cmd("waybar")
  hl.exec_cmd("mako")
  hl.exec_cmd("awww-daemon")  -- 배경화면 (마지막 배경화면 자동 복원)
- hl.exec_cmd("mpvpaper -p -o 'no-audio --loop --hwdec=auto' ALL $HOME/Pictures/Wallpapers/rdr2_sunset_loop.mp4")  -- 움직이는 배경 (awww 위에 덮임, 끄려면 pkill mpvpaper)
+ hl.exec_cmd("mpvpaper -p -o 'no-audio --loop --hwdec=auto' ALL $HOME/Pictures/Wallpapers/rdr2_sunset_loop_hq.mp4")  -- 움직이는 배경 (awww 위에 덮임, 끄려면 pkill mpvpaper)
 end)
 -- Dual Monitor Setting (Left: Hansung 144Hz, Right: LG 60Hz)
 hl.monitor({
