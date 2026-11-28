@@ -1,4 +1,7 @@
+claude-desktop
 google-chrome
 jetbrains-toolbox
+mpvpaper
 visual-studio-code-bin
 yay-bin
+yay-bin-debug

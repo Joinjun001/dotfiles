@@ -1,5 +1,6 @@
 alsa-utils
 amd-ucode
+awww
 base
 base-devel
 discord
@@ -21,10 +22,13 @@ hyprpaper
 hyprpolkitagent
 jdk21-openjdk
 kitty
+lib32-nvidia-utils
 linux
 linux-firmware
 linux-headers
 mako
+matugen
+mpv
 networkmanager
 noto-fonts
 noto-fonts-cjk
@@ -37,9 +41,11 @@ pavucontrol
 pipewire-alsa
 pipewire-pulse
 slurp
+steam
 stow
 sudo
 thunar
+ttf-jetbrains-mono-nerd
 vim
 waybar
 wl-clipboard
