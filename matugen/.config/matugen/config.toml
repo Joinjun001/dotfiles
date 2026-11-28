@@ -1,0 +1,12 @@
+# matugen image <이미지> -m dark
+# → 배경화면 설정(awww) + 템플릿의 색 채우기 + waybar 다시 읽기
+
+[config.wallpaper]
+command = "awww"
+arguments = ["img", "--transition-type", "grow", "--transition-duration", "1.5"]
+set = true
+
+[templates.waybar]
+input_path = '~/.config/matugen/templates/waybar-colors.css'
+output_path = '~/.config/waybar/colors.css'
+post_hook = 'pkill -SIGUSR2 waybar'

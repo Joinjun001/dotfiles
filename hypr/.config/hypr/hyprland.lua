@@ -375,7 +375,7 @@ hl.window_rule({
 hl.on("hyprland.start", function ()
  hl.exec_cmd("waybar")
  hl.exec_cmd("mako")
- hl.exec_cmd("hyprpaper")
+ hl.exec_cmd("awww-daemon")  -- 배경화면 (마지막 배경화면 자동 복원)
 end)
 -- Dual Monitor Setting (Left: Hansung 144Hz, Right: LG 60Hz)
 hl.monitor({
@@ -421,6 +421,14 @@ hl.window_rule({
     float  = true,
     size   = "800 550",
     center = true,
+})
+
+-- waybar 뒤 배경 흐리게 (투명한 바 바깥 부분은 흐리지 않음)
+hl.layer_rule({
+    name  = "blur-waybar",
+    match = { namespace = "^waybar$" },
+    blur  = true,
+    ignore_alpha = 0.3,
 })
 
 -- 실험용 설정 (~/.config/hypr/test.lua)

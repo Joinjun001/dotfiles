@@ -27,6 +27,8 @@ dotfiles/
 ├── flags/     → ~/.config/chrome-flags.conf, ~/.config/code-flags.conf
 ├── hypr/      → ~/.config/hypr/ (hyprland.lua, hypridle.conf, hyprlock.conf)
 ├── kitty/     → ~/.config/kitty/kitty.conf
+├── matugen/   → ~/.config/matugen/ (config.toml, templates/)
+├── waybar/    → ~/.config/waybar/ (config.jsonc, style.css, colors.css)
 ├── pkglist.txt   공식 저장소 패키지 목록
 └── aurlist.txt   AUR 패키지 목록
 ```
@@ -66,8 +68,8 @@ yay -S --needed - < aurlist.txt
 
 ```bash
 cd ~/dotfiles
-stow -n -v bash dock flags hypr kitty   # 미리보기 (실제로 바꾸지 않음)
-stow bash dock flags hypr kitty
+stow -n -v bash dock flags hypr kitty matugen waybar   # 미리보기 (실제로 바꾸지 않음)
+stow bash dock flags hypr kitty matugen waybar
 ```
 
 같은 이름의 파일이 이미 있으면(`~/.bashrc`, Hyprland가 자동 생성한 `hyprland.lua` 등) stow가 충돌을 알리고 멈춘다. 기존 파일을 백업한 뒤 다시 실행한다.
@@ -92,7 +94,15 @@ systemctl --user enable gnome-keyring-daemon.socket
 
 `/etc` 아래 파일은 stow로 관리하지 않으므로 직접 넣는다. 자세한 내용은 [시스템 설정](#시스템-설정-저장소-밖) 참고.
 
-### 6. 재로그인
+### 6. 배경화면 + 색 만들기
+
+배경화면 이미지는 저작권 문제로 저장소에 넣지 않는다. 원하는 이미지를 `~/Pictures/Wallpapers/`에 두고 실행한다.
+
+```bash
+matugen image ~/Pictures/Wallpapers/이미지.jpg -m dark
+```
+
+### 7. 재로그인
 
 `Super + M`으로 Hyprland 종료 → `exit`로 로그아웃 → 다시 로그인하면 tty1에서 Hyprland가 자동 실행된다.
 (`/etc/environment`는 로그인할 때 읽히므로 Hyprland만 재시작해서는 한글 입력이 적용되지 않는다)
@@ -113,7 +123,8 @@ local menu        = "fuzzel"
 
 | 항목 | 설정 |
 | --- | --- |
-| 자동 실행 | `waybar`, `mako`, `hyprpaper`, `fcitx5 -d`, `nwg-dock-hyprland` |
+| 자동 실행 | `waybar`, `mako`, `awww-daemon`, `fcitx5 -d`, `nwg-dock-hyprland` |
+| 블러 | `hl.layer_rule`로 waybar 뒤 배경 흐리게 (`ignore_alpha`로 투명한 부분은 제외) |
 | 모니터 | `hl.monitor`로 좌우 배치 + 한성 모니터 144Hz 지정 |
 | 키보드 | `kb_options = "korean:ralt_hangul"` — 오른쪽 Alt를 XKB 단계에서 Hangul 키로 바꿈 |
 | 창 규칙 | `thunar`(1100x700), `pavucontrol`(800x550)은 떠 있는 창 + 화면 가운데 |
@@ -152,6 +163,35 @@ Electron/Chromium 계열 앱을 Wayland로 실행하고 fcitx5 한글 입력을 
 
 실행 옵션은 `hyprland.lua`의 자동 실행에 있다: `-d`(자동 숨김: 화면 맨 아래에 마우스를 대면 나타남) `-i 48`(아이콘 크기) `-mb 10`(아래 여백) `-nolauncher`(앱 목록 버튼 숨김).
 고정한 앱 목록은 `~/.cache/nwg-dock-pinned`에 저장되며 이 저장소에는 포함하지 않았다.
+
+### `waybar/` — 상단 바
+
+기본 설정(`/etc/xdg/waybar`)을 복사해서 고친 것. 바 자체는 투명하고 왼쪽·가운데·오른쪽 묶음만 떠 있는 반투명 알약으로 보인다.
+
+| 위치 | 모듈 |
+| --- | --- |
+| 왼쪽 | 워크스페이스 점 4개. 활성 칸은 길쭉해지고 그라데이션 (`transition`으로 부드럽게) |
+| 가운데 | 지금 창 제목. 창이 없으면 칸이 사라짐 |
+| 오른쪽 | 잠금 방지, 볼륨, CPU, 메모리, 온도, 네트워크, 날짜, 시계, 트레이 |
+
+- **색은 전부 `colors.css`에서 가져온다.** 이 파일은 matugen이 배경화면에서 뽑아 만든 것이라 직접 고치지 않는다
+- CPU·메모리가 높거나 음소거일 때만 경고색이 뜬다 (`states`, `.muted`)
+- 아이콘은 Nerd Font(`ttf-jetbrains-mono-nerd`) 문자. 편집기에서 빈칸처럼 보여도 지우지 않는다
+- 고친 뒤에는 `pkill waybar && hyprctl dispatch 'hl.dsp.exec_cmd("waybar")'`로 다시 띄운다. 안 뜨면 터미널에서 `waybar`를 직접 실행하면 에러 줄을 알려 준다
+
+### `matugen/` — 배경화면에서 색 뽑기
+
+```bash
+matugen image ~/Pictures/Wallpapers/이미지.jpg -m dark
+```
+
+이 한 줄로 세 가지가 된다.
+
+1. `awww`로 배경화면 바꾸기 (원이 퍼지는 `grow` 전환)
+2. `templates/waybar-colors.css`의 빈칸(`{{colors.primary.default.hex}}` 등)을 배경화면 색으로 채워 `~/.config/waybar/colors.css` 생성
+3. `pkill -SIGUSR2 waybar`로 waybar가 새 색을 다시 읽음
+
+다른 프로그램(kitty, hyprlock 등)도 색을 맞추고 싶으면 `templates/`에 템플릿을 추가하고 `config.toml`에 `[templates.이름]`을 추가한다.
 
 ### 새 설정 시험하기 (`test.lua`)
 
@@ -289,7 +329,8 @@ stow로 링크된 파일은 원본이 이 저장소에 있으므로, `~/.config/
 | 환경 변수를 넣었는데 한글이 안 됨 | 로그아웃 없이 Hyprland만 재시작 | `exit`로 로그아웃 후 다시 로그인 |
 | 오른쪽 Alt로 한영 전환할 때 Firefox 메뉴 바가 뜸 | 프로그램이 오른쪽 Alt를 일반 Alt로 인식 | `kb_options = "korean:ralt_hangul"` 확인 |
 | 단축키를 누르면 터미널에 `8;9u` 같은 글자가 찍힘 | 해당 `hl.bind` 등록 실패 | 그 줄의 Lua 문법 확인 |
-| waybar 아이콘이 □로 보임 | 아이콘 폰트 없음 | `otf-font-awesome` 설치 후 `pkill waybar && waybar &` |
+| waybar 아이콘이 □로 보임 | Nerd Font 없음 | `ttf-jetbrains-mono-nerd` 설치 후 waybar 다시 띄우기 |
+| waybar 아이콘 자리가 비어 있음 | 설정 파일의 Nerd Font 문자가 지워짐 | `config.jsonc`의 `format`에 아이콘 문자 다시 넣기 (`\uf028` 같은 코드로 넣으면 안전) |
 | 마우스가 모니터 바깥쪽으로 넘어감 | 모니터 좌우 좌표가 반대 | `hl.monitor`의 `position` 수정 |
 | Hyprland 설정을 잘못 고쳐 안 켜짐 | `hyprland.lua` 오류 | `Ctrl + Alt + F2`로 tty2에 로그인해서 수정 |
 | 잠금 화면이 풀리지 않음 | hyprlock 오류 | `Ctrl + Alt + F2` → 로그인 → `pkill -USR1 hyprlock` → `Ctrl + Alt + F1` |
