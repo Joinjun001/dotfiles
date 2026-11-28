@@ -15,7 +15,6 @@ window#waybar {
     color: @on_surface;
 }
 
-.modules-left,
 .modules-center,
 .modules-right {
     background: alpha(@surface, 0.72);
@@ -25,7 +24,6 @@ window#waybar {
     transition: border-color 300ms ease;
 }
 
-.modules-left:hover,
 .modules-center:hover,
 .modules-right:hover {
     border-color: alpha(@primary, 0.55);

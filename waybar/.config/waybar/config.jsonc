@@ -8,7 +8,8 @@
     "margin-right": 10,
     "spacing": 0,
 
-    "modules-left": ["hyprland/workspaces"],
+    // 워크스페이스 표시는 뺐음 (모니터마다 한 화면에 창 2개씩 쓰고 워크스페이스는 거의 안 바꿔서)
+    "modules-left": [],
     "modules-center": ["hyprland/window"],
     "modules-right": [
         "custom/dock",
