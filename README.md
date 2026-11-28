@@ -162,7 +162,9 @@ Electron/Chromium 계열 앱을 Wayland로 실행하고 fcitx5 한글 입력을 
 
 타일링 WM에는 최소화 개념이 없어서 macOS 같은 독을 화면 아래에 띄운다. 반투명 배경 + 둥근 모서리 + 마우스를 올리면 살짝 밝아지는 스타일.
 
-실행 옵션은 `hyprland.lua`의 자동 실행에 있다: `-d`(자동 숨김: 화면 맨 아래에 마우스를 대면 나타남) `-i 48`(아이콘 크기) `-mb 10`(아래 여백) `-nolauncher`(앱 목록 버튼 숨김).
+실행 옵션은 `hyprland.lua`의 자동 실행에 있다: `-x`(배타 영역: 항상 보이고 타일 창이 독 위까지만 늘어나 겹치지 않음) `-o HDMI-A-1`(왼쪽 메인 모니터에 고정. 독 하나는 모니터 하나에만 뜸) `-i 48`(아이콘 크기) `-mb 10`(아래 여백) `-nolauncher`(앱 목록 버튼 숨김).
+
+`Super + D`로 켜고 끈다. nwg-dock은 같은 명령을 다시 실행하면 토글 신호를 보내지만 `-x` 모드에서는 숨지 않아서, `pkill -f '^nwg-dock-hyprland' || nwg-dock-hyprland ...`(떠 있으면 끄고 없으면 띄우기)로 직접 구현했다.
 고정한 앱 목록은 `~/.cache/nwg-dock-pinned`에 저장되며 이 저장소에는 포함하지 않았다.
 
 ### `waybar/` — 상단 바
@@ -220,6 +222,7 @@ git checkout -- hypr/.config/hypr/hyprland.lua   # 마지막 커밋 상태로 �
 | `Super + Q` | 터미널 (kitty) |
 | `Super + R` | 앱 런처 (fuzzel) |
 | `Super + E` | 파일 매니저 (thunar) |
+| `Super + D` | 독 켜고 끄기 (끄면 창이 화면 아래까지 늘어남) |
 | `Super + C` | 현재 창 닫기 |
 | `Super + V` | 떠 있는 창(floating) 전환 |
 | `Super + P` | pseudo-tile |

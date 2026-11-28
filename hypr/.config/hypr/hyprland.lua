@@ -277,6 +277,8 @@ local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+-- 독 켜고 끄기: 떠 있으면 끄고, 없으면 띄운다 (nwg-dock 자체 토글은 -x 모드에서 동작하지 않음)
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd([[sh -c "pkill -f '^nwg-dock-hyprland' || nwg-dock-hyprland -x -o HDMI-A-1 -i 48 -mb 10 -nolauncher"]]))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -403,7 +405,7 @@ hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
 
 -- 화면 아래 독
 hl.on("hyprland.start", function ()
-    hl.exec_cmd("nwg-dock-hyprland -d -i 48 -mb 10 -nolauncher")
+    hl.exec_cmd("nwg-dock-hyprland -x -o HDMI-A-1 -i 48 -mb 10 -nolauncher")
 end)
 
 -- 파일 매니저: 떠 있는 창, 가운데
