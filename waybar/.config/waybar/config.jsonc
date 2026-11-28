@@ -11,6 +11,7 @@
     "modules-left": ["hyprland/workspaces"],
     "modules-center": ["hyprland/window"],
     "modules-right": [
+        "custom/dock",
         "idle_inhibitor",
         "pulseaudio",
         "cpu",
@@ -33,6 +34,13 @@
         "format": "{title}",
         "max-length": 50,
         "separate-outputs": true
+    },
+
+    // 독 켜고 끄기 버튼 (Super + D와 같은 동작)
+    "custom/dock": {
+        "format": "󱂩",
+        "tooltip-format": "독 켜고 끄기 (Super + D)",
+        "on-click": "pkill -f '^nwg-dock-hyprland' || nwg-dock-hyprland -x -o HDMI-A-1 -i 48 -mb 10 -nolauncher"
     },
 
     "idle_inhibitor": {

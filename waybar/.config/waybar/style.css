@@ -72,6 +72,7 @@ window#waybar.empty .modules-center {
 }
 
 /* ── 오른쪽 모듈 공통: 마우스를 올리면 살짝 밝아짐 ── */
+#custom-dock,
 #idle_inhibitor,
 #pulseaudio,
 #cpu,
@@ -86,6 +87,7 @@ window#waybar.empty .modules-center {
     transition: background 250ms ease, color 250ms ease;
 }
 
+#custom-dock:hover,
 #idle_inhibitor:hover,
 #pulseaudio:hover,
 #cpu:hover,
@@ -102,6 +104,7 @@ window#waybar.empty .modules-center {
 #memory      { color: @secondary; }
 #temperature { color: @tertiary; }
 #network     { color: @primary; }
+#custom-dock { color: @on_surface_variant; }
 #idle_inhibitor { color: @on_surface_variant; }
 #idle_inhibitor.activated { color: @primary; }
 
