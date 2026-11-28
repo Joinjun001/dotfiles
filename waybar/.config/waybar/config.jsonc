@@ -16,7 +16,6 @@
         "sway/window"
     ],
     "modules-right": [
-        "mpd",
         "idle_inhibitor",
         "pulseaudio",
         "network",
@@ -24,7 +23,6 @@
         "cpu",
         "memory",
         "temperature",
-        "backlight",
         "keyboard-state",
         "sway/language",
         "battery",
